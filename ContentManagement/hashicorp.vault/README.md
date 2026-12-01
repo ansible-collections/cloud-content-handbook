@@ -9,3 +9,12 @@ Operational notes for the **[ansible-collections/hashicorp.vault](https://github
 | See `Vault CLI: AppRole Login, Tokens, and SecretID Rotation` in _The Ansible Engineering Handbook_ | Day-to-day CLI access and rotating the `integration-tests` AppRole SecretID. |
 
 ACL policy sources live under **[acl-policies/](acl-policies/)** (one `.hcl` file per Vault policy name). They are **broad on purpose** for automated tests in an isolated namespace—do not treat them as a production template.
+
+## Event-Driven Ansible (EDA) event source tests
+
+The `vault_events` event source plugin reuses this same HCP Vault setup with two additions:
+
+- **An extra ACL policy**, [acl-policies/events-subscribe-policy.hcl](acl-policies/events-subscribe-policy.hcl), granting `read` on `sys/events/subscribe/*`.
+- **EDA dependencies**  for the integration test target: `ansible-rulebook`, `websockets`, `aiohttp`. See the collection [README](https://github.com/ansible-collections/hashicorp.vault/blob/main/README.md#running-tests-locally) for details.
+
+> These integration tests run manually only.
