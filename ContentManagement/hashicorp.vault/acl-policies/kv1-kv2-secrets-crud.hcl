@@ -30,14 +30,10 @@ path "kv2/metadata/*" {
 # KV v2 (mount kv-integration-tests) - kv2_secret, lookup_kv2_secret_get
 
 path "kv-integration-tests/data/*" {
-  capabilities = ["create", "read", "update", "delete", "list"]
+  capabilities = ["create", "read", "update", "delete", "list", "subscribe"]
+  subscribe_event_types = ["*"]
 }
 
 path "kv-integration-tests/metadata/*" {
   capabilities = ["create", "read", "update", "delete", "list"]
-}
-
-path "kv-integration-tests/data/*" {
-  capabilities = ["list", "subscribe"]
-  subscribe_event_types = ["*"]
 }
