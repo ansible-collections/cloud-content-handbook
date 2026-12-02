@@ -36,3 +36,8 @@ path "kv-integration-tests/data/*" {
 path "kv-integration-tests/metadata/*" {
   capabilities = ["create", "read", "update", "delete", "list"]
 }
+
+path "kv-integration-tests/data/*" {
+  capabilities = ["list", "subscribe"]
+  subscribe_event_types = ["*"]
+}
