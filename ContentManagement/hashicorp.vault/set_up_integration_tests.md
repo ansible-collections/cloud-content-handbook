@@ -135,6 +135,7 @@ Policies are defined in **[acl-policies/](acl-policies/)**. Create them in the V
 | `database-conn-config-and-roles-crud` | [acl-policies/database-conn-config-and-roles-crud.hcl](acl-policies/database-conn-config-and-roles-crud.hcl) |
 | `pki-crud` | [acl-policies/pki-crud.hcl](acl-policies/pki-crud.hcl) |
 | `token-and-auth-crud` | [acl-policies/token-and-auth-crud.hcl](acl-policies/token-and-auth-crud.hcl) (broad; narrow if your tests allow) |
+| `events-subscribe-policy` | [acl-policies/events-subscribe-policy.hcl](acl-policies/events-subscribe-policy.hcl) is required for the `vault_events` EDA event source plugin. |
 
 Apply all policies in one pass:
 
@@ -146,6 +147,7 @@ vault policy write namespaces-crud acl-policies/namespaces-crud.hcl
 vault policy write database-conn-config-and-roles-crud acl-policies/database-conn-config-and-roles-crud.hcl
 vault policy write pki-crud acl-policies/pki-crud.hcl
 vault policy write token-and-auth-crud acl-policies/token-and-auth-crud.hcl
+vault policy write events-subscribe-policy acl-policies/events-subscribe-policy.hcl
 ```
 
 For `namespaces-crud`, edit reserved paths in the HCL if your tests use different namespace names than `admin` and `hashicorp-vault-integration-tests`.
@@ -168,7 +170,7 @@ Attach **all** policies in one `token_policies` value (comma-separated, no space
 
 ```bash
 vault write auth/approle-integration-tests/role/integration-tests \
-  token_policies="integration-tests-policy,acl-policy-crud,database-conn-config-and-roles-crud,kv1-kv2-secrets-crud,namespaces-crud,pki-crud,token-and-auth-crud"
+  token_policies="integration-tests-policy,acl-policy-crud,database-conn-config-and-roles-crud,kv1-kv2-secrets-crud,namespaces-crud,pki-crud,token-and-auth-crud,events-subscribe-policy"
 ```
 
 Verify:
@@ -246,7 +248,7 @@ Confirm policies on the token:
 vault token lookup
 ```
 
-You should see policies including `integration-tests-policy`, `acl-policy-crud`, `database-conn-config-and-roles-crud`, `kv1-kv2-secrets-crud`, `namespaces-crud`, `pki-crud`, `token-and-auth-crud`, and Vault’s **`default`** policy.
+You should see policies including `integration-tests-policy`, `acl-policy-crud`, `database-conn-config-and-roles-crud`, `kv1-kv2-secrets-crud`, `namespaces-crud`, `pki-crud`, `token-and-auth-crud`, `events-subscribe-policy`, and Vault’s **`default`** policy.
 
 
 ## Step 11: Run integration tests
