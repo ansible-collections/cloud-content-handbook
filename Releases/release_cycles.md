@@ -11,18 +11,25 @@ All of the cloud content collections have a major release **twice annually** to 
 For collections that are also released in the Ansible community package (which includes all of our supported collections except redhat.openshift), new major versions must be released shortly *before* a new version of ansible-core due to the tightly overlapping [freeze and release windows](https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html#release-cycle-overview) for the ansible-core and Ansible community packages. In order to find a compromise that fulfills both of the competing requirements between certification and community inclusion, the following release steps should be taken for supported collection major releases:
 
 1. Note the release cycle for the upcoming [ansible-core release](https://docs.ansible.com/ansible/latest/roadmap/ansible_core_roadmap_index.html) and the upcoming [ansible community release](https://docs.ansible.com/ansible/latest/roadmap/ansible_roadmap_index.html).
-2. After the latest ansible-core release candidate (RC) has been released, check with the core team whether another RC is planned.
-3. Once the last planned RC has been made, confirm with the PE team (#ansible-partners) that we can discontinue the support for the current ansible-core version mentioned in the README and meta/runtime.yml.
-4. Consult the PE team before bumping the ansible-core version in `requires_ansible`.
-  For supported collections, the ansible-core version in `requires_ansible` should follow [ansible-core compatibility requirements](https://docs.ansible.com/projects/partner-certification-requirements/ansible-core-compatibility/).
-  In general, for a major release, the `requires_ansible` version should be increased by one version to match the oldest supported version [after the next ansible-core release](https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html#ansible-core-support-matrix).
-  This follows the Ansible community package n-2 policy for the latest ansible-core version and the previous two versions.
+2. Check whether the collection's current `requires_ansible` floor in `meta/runtime.yml` still satisfies the [ansible-core compatibility requirements](https://docs.ansible.com/projects/partner-certification-requirements/ansible-core-compatibility/) (enforced by the [partner certification checker](https://github.com/ansible-collections/partner-certification-checker/blob/main/.github/workflows/certification-reusable.yml#L191)) for certification, and whether it still aligns with the [AAP core version lifecycle](https://access.redhat.com/support/policy/updates/ansible-automation-platform#coreversion). See [Setting and freezing the `requires_ansible` floor](#setting-and-freezing-the-requires_ansible-floor) below for the current floor and when to revisit it.
+3. If no change is needed, no `requires_ansible` bump is required for the major release on this axis.
+4. If a bump is needed (e.g. the floor has fallen out of certification compatibility, or AAP's supported core lifecycle has moved on), propose the new floor to the team via Slack or a decision record PR before merging the change, and follow the guidance below rather than automatically bumping by one version.
 5. Ensure that the project README and other documentation reflect any changes to the `requires_ansible` key.
 6. Prep and perform a release no more than two weeks before the next ansible-core release.
 
 The intent with this schedule is to recognize that there will be a brief window where the latest version of the collection does not support the oldest supported version of ansible-core, but to ensure that this window is as short as reasonably possible.
 
 Note that this procedure only needs to be followed for supported collections with new major versions that need to go out in the next ansible community package (again, includes all of our supported collections except redhat.openshift). For all other collections, new major releases can be made shortly after the latest ansible-core release.
+
+#### Setting and freezing the `requires_ansible` floor
+
+`requires_ansible` was originally intended to declare the lowest ansible-core version a collection is known to work with, but for our supported collections it has effectively become a statement of the lowest ansible-core version we support. To reduce churn and avoid surprising customers with an aggressive floor bump at every major release, we no longer bump `requires_ansible` automatically each cycle. Instead:
+
+- We align the floor with the [AAP core version lifecycle](https://access.redhat.com/support/policy/updates/ansible-automation-platform#coreversion) rather than with ansible-core's own n-2 support window, since that's the lifecycle our supported-collection customers actually run against.
+- The current agreed floor for all supported collections, and the reasoning behind it, is tracked in the [decision record](../TeamPractices/decision_record.md) rather than hardcoded here — check there for the value to use, since it will change over time as the AAP core lifecycle moves on.
+- If a collection's current floor is already at or above the agreed value, leave it where it is at major release time rather than bumping it further, as long as it continues to meet the [ansible-core compatibility requirements](https://docs.ansible.com/projects/partner-certification-requirements/ansible-core-compatibility/) (enforced by the [partner certification checker](https://github.com/ansible-collections/partner-certification-checker/blob/main/.github/workflows/certification-reusable.yml#L191)) for certification. Don't bump a floor back down to match a lower shared value either — collections that have already moved past it should stay where they are.
+- Only raise the shared floor when certification compatibility requires it, or when the team deliberately revisits AAP alignment (e.g. the current floor falls out of AAP support). Record that decision as a new entry in the [decision record](../TeamPractices/decision_record.md) rather than treating it as a routine per-release bump.
+- This replaces discontinuing ansible-core version support, and consulting the PE team on every `requires_ansible` bump, as the default process. See the decision record for the full rationale.
 
 ### Minor and patch releases
 
