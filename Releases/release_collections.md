@@ -43,7 +43,18 @@
 
 * Update the version key in the `galaxy.yml` file, located in the root directory of the collection, with the appropriate value (`x.y.z`).
 
-   **NOTE:** For the [`amazon.aws`](https://github.com/ansible-collections/amazon.aws) and [`community.aws`](https://github.com/ansible-collections/community.aws) collections _only_, an additional version value that needs to be incremented is `AMAZON_AWS_COLLECTION_VERSION` in [`plugins/module_utils/common.py`](https://github.com/ansible-collections/amazon.aws/blob/5100ca0d861fec6a9ef88d55c98c656fe345c149/plugins/module_utils/common.py#L7).
+* Update collection-specific version references:
+
+   **[`amazon.aws`](https://github.com/ansible-collections/amazon.aws) and [`community.aws`](https://github.com/ansible-collections/community.aws)**:
+   - `plugins/module_utils/common.py`: Update `AMAZON_AWS_COLLECTION_VERSION`
+
+   **[`kubernetes.core`](https://github.com/ansible-collections/kubernetes.core)**:
+   - `Makefile`: Update `VERSION` variable
+   - `README.md`: Update version in installation example (requirements.yml snippet)
+
+   **[`community.okd`](https://github.com/ansible-collections/community.okd)**:
+   - `Makefile`: Update `VERSION` variable
+   - `README.md`: Update version in installation example (requirements.yml snippet)
 
 * Update the `CHANGELOG`:
    * Add a changelog fragment `changelogs/fragments/<version>.yml` for the release summary as follows:
