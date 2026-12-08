@@ -82,7 +82,7 @@
 * For **hashicorp.vault**, after pushing the tag follow the [HashiCorp Vault section](#hashicorp-vault-collection-hashicorpvault--where-it-differs) below to create a GitHub Release and run the release workflow.
 
 ### Validating Automation Hub / Galaxy Upload
-* Once the [CI for the release](https://ansible.softwarefactory-project.io/zuul/status) passes, post a message on the `#ansible-partners` Slack channel requesting an approval for any supported content collections (e.g., `amazon.aws`) for Automation Hub.
+* Once the [CI for the release](https://gateway-cloud-softwarefactory.apps.ocp.cloud.ci.centos.org/zuul/t/ansible/status) passes, post a message on the `#ansible-partners` Slack channel requesting an approval for any supported content collections (e.g., `amazon.aws`) for Automation Hub.
 
 * Manual upload is performed in cases where automated upload to Automation Hub fails. To do this, please refer to the instructions [here](https://github.com/ansible-collections/cloud-content-handbook/blob/main/Releases/release_automation_hub.md).
 
